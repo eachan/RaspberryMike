@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 252 251 248;
+  --surface-muted: 245 243 238;
+  --ink: 28 32 38;
+  --ink-muted: 92 98 110;
+  --accent: 46 117 182;
+  --accent-fg: 255 255 255;
+  --line: 226 224 218;
+  --warn: 196 138 24;
+  --danger: 185 48 48;
+  --ok: 34 120 80;
+  --font-geist-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: 22 24 28;
+    --surface-muted: 32 35 42;
+    --ink: 244 245 247;
+    --ink-muted: 160 166 178;
+    --accent: 82 148 212;
+    --accent-fg: 255 255 255;
+    --line: 52 56 64;
+    --warn: 214 168 60;
+    --danger: 232 96 96;
+    --ok: 86 186 138;
+  }
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line) / 0.8) transparent;
+  }
+}

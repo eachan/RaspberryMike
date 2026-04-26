@@ -1,0 +1,20 @@
+[Unit]
+Description=Morgan@Home web stack
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# No User=/Group=: newer Pi OS images often have no "pi" account (first user is yours).
+# This runs as root so the service starts out of the box. For least privilege, add e.g.
+#   User=eachan
+#   Group=eachan
+# and ensure WorkingDirectory + the tree are owned by that user.
+WorkingDirectory=/home/pi/morgan/pi-platform
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/morgan/pi-platform/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

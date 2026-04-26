@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+node_modules/
+pi-platform/frontend/dist/
+pi-platform/data/
+*.log
+.DS_Store
